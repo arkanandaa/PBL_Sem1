@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bidly | Curated Online Auctions</title>
+
+  <!-- Bootstrap 4 (CSS saja, tanpa JavaScript) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <!-- CSS buatan sendiri -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       1. HEADER DAN NAVIGASI USER
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand-logo" href="#home">BIDLY</a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#auctions">Auctions</a></li>
+          <li><a href="#history">Auction History</a></li>
+          <li><a href="#notifications">Notifications</a></li>
+          <li class="nav-item dropdown bidly-nav-dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="moreMenu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">More</a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="moreMenu">
+              <h6 class="dropdown-header">Explore Bidly</h6>
+              <a class="dropdown-item" href="#detail-auc-001">Featured Auction</a>
+              <a class="dropdown-item" href="#results">Auction Results</a>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" href="admin.html">Admin Page</a>
+            </div>
+          </li>
+          <li><a class="nav-admin" href="admin.html">Login Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         2. HERO SECTION
+         ============================================================ -->
+    <section id="home" class="hero-section jumbotron jumbotron-fluid mb-0">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 hero-text">
+            <p class="eyebrow">Curated Online Auctions</p>
+            <h1 class="hero-title">Discover Something Exceptional.</h1>
+            <p class="hero-description">Explore curated finds, follow auction listings, and discover pieces worth bidding for.</p>
+            <a class="btn btn-bidly" href="#auctions">Explore Auctions</a>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero-visual">
+              <img src="https://eltilichecr.com/cdn/shop/files/ChatGPTImage26jul2025_08_20_39a.m..png?v=1753539671&width=533" alt="Canon AE-1 silver and black 35mm SLR film camera with lens" loading="eager">
+              <span class="image-caption">Featured · Canon AE-1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="how-it-works">
+          <h2 class="section-label">How It Works</h2>
+          <div class="row">
+            <div class="col-md-4 step-item">
+              <span class="step-number">01</span>
+              <h3 class="step-title">Discover</h3>
+              <p>Browse the items that are currently available.</p>
+            </div>
+            <div class="col-md-4 step-item">
+              <span class="step-number">02</span>
+              <h3 class="step-title">Bid</h3>
+              <p>Place an offer according to the auction rules.</p>
+            </div>
+            <div class="col-md-4 step-item">
+              <span class="step-number">03</span>
+              <h3 class="step-title">Win</h3>
+              <p>If you win, continue to payment as stated in the terms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. KATALOG LELANG
+         ============================================================ -->
+    <section id="auctions" class="page-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Current Auctions</h2>
+          <p class="section-subtitle">A selection of items currently open for bidding.</p>
+        </div>
+
+        <!-- Rancangan pencarian dan filter (belum berfungsi tanpa JavaScript) -->
+        <form class="catalog-tools" aria-label="Search and filter auctions">
+          <div class="form-row">
+            <div class="form-group col-md-7">
+              <label for="search-auction">Search auctions</label>
+              <input type="search" class="form-control" id="search-auction" placeholder="Search by product name" aria-label="Search by product name">
+            </div>
+            <div class="form-group col-md-5">
+              <label for="filter-category">Category</label>
+              <select class="form-control" id="filter-category" aria-label="Filter by category">
+                <option>All Categories</option>
+                <option>Cameras</option>
+                <option>Audio</option>
+                <option>Watches</option>
+                <option>Electronics</option>
+                <option>Collectibles</option>
+              </select>
+            </div>
+          </div>
+          <p class="note-text">Interface preview only. Search and filter do not process data in this version.</p>
+        </form>
+
+        <div class="row">
+
+          <!-- AUC-001 -->
+          <div class="col-md-6 col-lg-4 mb-4" data-catalog-page="1">
+            <article class="card auction-card">
+              <div class="card-visual"><img src="https://eltilichecr.com/cdn/shop/files/ChatGPTImage26jul2025_08_20_39a.m..png?v=1753539671&width=533" alt="Canon AE-1 silver and black 35mm SLR film camera with lens" loading="lazy"></div>
+              <div class="card-body">
+                <p class="auction-id">AUC-001 · Cameras</p>
+                <h3 class="auction-name">Canon AE-1 Film Camera</h3>
+                <p class="auction-short-description">A classic 35mm film SLR with a silver-and-black body and interchangeable lens.</p>
+                <p class="price-line"><span class="price-label">Starting price</span><span class="auction-price">Rp1.200.000</span></p>
+                <p class="price-line"><span class="price-label">Highest bid</span><span class="auction-price price-strong">Rp1.650.000</span></p>
+                <p class="auction-meta"><span class="status-badge status-active">Active</span> Ends 10 Dec 2026, 18:00 WIB</p>
+                <a class="card-link" href="#detail-auc-001">View Details</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- AUC-002 -->
+          <div class="col-md-6 col-lg-4 mb-4" data-catalog-page="1">
+            <article class="card auction-card">
+              <div class="card-visual"><img src="https://www.buyitdirect.ie/Images/WH1000XM4B.CE7_1_12455218_Supersize.jpg?v=15" alt="Black Sony WH-1000XM4 over-ear wireless headphones" loading="lazy"></div>
+              <div class="card-body">
+                <p class="auction-id">AUC-002 · Audio</p>
+                <h3 class="auction-name">Sony WH-1000XM4</h3>
+                <p class="auction-short-description">Wireless over-ear headphones with active noise cancellation and a foldable design.</p>
+                <p class="price-line"><span class="price-label">Starting price</span><span class="auction-price">Rp1.500.000</span></p>
+                <p class="price-line"><span class="price-label">Highest bid</span><span class="auction-price price-strong">Rp1.850.000</span></p>
+                <p class="auction-meta"><span class="status-badge status-active">Active</span> Ends 12 Dec 2026, 20:00 WIB</p>
+                <a class="card-link" href="#detail-auc-002">View Details</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- AUC-003 -->
+          <div class="col-md-6 col-lg-4 mb-4" data-catalog-page="1">
+            <article class="card auction-card">
+              <div class="card-visual"><img src="https://hips.hearstapps.com/hmg-prod/images/b0a2f4ce-467c-44bc-994e-a5b1485da689.jpg?resize=980%3A%2A" alt="Seiko 5 stainless steel automatic wristwatch with dark dial" loading="lazy"></div>
+              <div class="card-body">
+                <p class="auction-id">AUC-003 · Watches</p>
+                <h3 class="auction-name">Seiko 5 Automatic Watch</h3>
+                <p class="auction-short-description">An automatic everyday wristwatch with a stainless-steel bracelet and day-date display.</p>
+                <p class="price-line"><span class="price-label">Starting price</span><span class="auction-price">Rp900.000</span></p>
+                <p class="price-line"><span class="price-label">Highest bid</span><span class="auction-price price-strong">Rp1.250.000</span></p>
+                <p class="auction-meta"><span class="status-badge status-active">Active</span> Ends 14 Dec 2026, 21:00 WIB</p>
+                <a class="card-link" href="#detail-auc-003">View Details</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- AUC-004 -->
+          <div class="col-md-6 col-lg-4 mb-4" data-catalog-page="2">
+            <article class="card auction-card">
+              <div class="card-visual"><img src="https://aulagear.com/cdn/shop/files/AULA_F75_Wired_Version_Black_01.png?v=1752228175&width=533" alt="AULA F75 black 75 percent mechanical keyboard" loading="lazy"></div>
+              <div class="card-body">
+                <p class="auction-id">AUC-004 · Electronics</p>
+                <h3 class="auction-name">Mechanical Keyboard 75%</h3>
+                <p class="auction-short-description">A compact 75% mechanical keyboard that retains the function row and arrow keys.</p>
+                <p class="price-line"><span class="price-label">Starting price</span><span class="auction-price">Rp500.000</span></p>
+                <p class="price-line"><span class="price-label">Highest bid</span><span class="auction-price price-strong">Rp725.000</span></p>
+                <p class="auction-meta"><span class="status-badge status-active">Active</span> Ends 16 Dec 2026, 19:00 WIB</p>
+                <a class="card-link" href="#detail-auc-004">View Details</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- AUC-005 -->
+          <div class="col-md-6 col-lg-4 mb-4" data-catalog-page="2">
+            <article class="card auction-card">
+              <div class="card-visual"><img src="https://cdn20.pamono.com/p/z/1/5/1540746_60bdcbdx0z/antique-brass-goose-neck-desk-lamp-1910s-3.jpg" alt="Antique brass gooseneck desk lamp with adjustable curved neck" loading="lazy"></div>
+              <div class="card-body">
+                <p class="auction-id">AUC-005 · Collectibles</p>
+                <h3 class="auction-name">Vintage Desk Lamp</h3>
+                <p class="auction-short-description">A vintage-style adjustable desk lamp with a warm brass finish.</p>
+                <p class="price-line"><span class="price-label">Starting price</span><span class="auction-price">Rp350.000</span></p>
+                <p class="price-line"><span class="price-label">Final price</span><span class="auction-price price-strong">Rp480.000</span></p>
+                <p class="auction-meta"><span class="status-badge status-ended">Ended</span> Ended 08 Oct 2026</p>
+                <a class="card-link" href="#detail-auc-005">View Details</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- AUC-006 -->
+          <div class="col-md-6 col-lg-4 mb-4" data-catalog-page="2">
+            <article class="card auction-card">
+              <div class="card-visual"><img src="https://images-na.ssl-images-amazon.com/images/I/91X5-twUCEL._SL1500_.jpg" alt="Fujifilm Instax Mini 90 Neo Classic instant camera in black and silver" loading="lazy"></div>
+              <div class="card-body">
+                <p class="auction-id">AUC-006 · Cameras</p>
+                <h3 class="auction-name">Fujifilm Instax Mini 90</h3>
+                <p class="auction-short-description">A retro-styled instant camera with built-in flash and multiple shooting modes.</p>
+                <p class="price-line"><span class="price-label">Starting price</span><span class="auction-price">Rp800.000</span></p>
+                <p class="price-line"><span class="price-label">Final price</span><span class="auction-price price-strong">Rp1.050.000</span></p>
+                <p class="auction-meta"><span class="status-badge status-ended">Ended</span> Ended 12 Oct 2026</p>
+                <a class="card-link" href="#detail-auc-006">View Details</a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <!-- Pagination Bootstrap 02: dua halaman katalog, masing-masing tiga produk -->
+        <nav aria-label="Auction catalog pages">
+          <ul class="pagination bidly-pagination justify-content-center" id="auction-catalog-pagination">
+            <li class="page-item disabled" id="catalog-prev-item"><button class="page-link" type="button" data-catalog-page="prev" disabled>Previous</button></li>
+            <li class="page-item active" aria-current="page"><button class="page-link" type="button" data-catalog-page="1">1</button></li>
+            <li class="page-item"><button class="page-link" type="button" data-catalog-page="2">2</button></li>
+            <li class="page-item" id="catalog-next-item"><button class="page-link" type="button" data-catalog-page="next">Next</button></li>
+          </ul>
+        </nav>
+        <p class="note-text text-center" id="catalog-page-indicator" aria-live="polite">Showing products 1–3 of 6</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. DETAIL PRODUK LELANG
+         ============================================================ -->
+    <!-- ============================================================
+         4. AUCTION DETAILS DALAM MODAL POP-UP
+         ============================================================ -->
+    <div class="modal fade" id="auctionDetailModal" tabindex="-1" role="dialog" aria-labelledby="auctionDetailModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
+        <div class="modal-content auction-detail-modal">
+          <div class="modal-header">
+            <h5 class="modal-title" id="auctionDetailModalTitle">Auction Details</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          </div>
+          <div class="modal-body">
+            <article class="product-detail active" id="detail-auc-001" data-detail-page="1" data-product-title="Canon AE-1 Film Camera">
+          <div class="row align-items-start">
+            <div class="col-lg-5 mb-4">
+              <div class="detail-photo"><img src="https://eltilichecr.com/cdn/shop/files/ChatGPTImage26jul2025_08_20_39a.m..png?v=1753539671&width=533" alt="Canon AE-1 silver and black 35mm SLR film camera with lens" loading="lazy"></div>
+            </div>
+            <div class="col-lg-7 mb-4">
+              <p class="auction-id">AUC-001 · Cameras</p>
+              <p class="detail-description" id="detail-description">The Canon AE-1 is a 35mm single-lens reflex film camera introduced in 1976. It combines a traditional manual-focus shooting experience with electronically controlled exposure features, making it a well-known entry point into analog photography.</p>
+              <dl class="detail-list">
+                <div class="detail-row"><dt>Starting price</dt><dd class="auction-price">Rp1.200.000</dd></div>
+                <div class="detail-row"><dt>Highest bid</dt><dd class="auction-price price-strong">Rp1.650.000</dd></div>
+                <div class="detail-row"><dt>Status</dt><dd><span class="status-badge status-active">Active</span></dd></div>
+                <div class="detail-row"><dt>Auction closing</dt><dd>10 Dec 2026, 18:00 WIB</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-7 mb-3">
+              <h4 class="block-title">Product Information</h4>
+              <dl class="detail-list"><div class="detail-row"><dt>Camera type</dt><dd>35mm SLR film camera</dd></div><div class="detail-row"><dt>Lens mount</dt><dd>Canon FD</dd></div><div class="detail-row"><dt>Focus</dt><dd>Manual focus</dd></div><div class="detail-row"><dt>Exposure</dt><dd>Shutter-priority AE and manual</dd></div><div class="detail-row"><dt>Film format</dt><dd>35mm</dd></div><div class="detail-row"><dt>Condition</dt><dd>Used · Good (sample listing)</dd></div><div class="detail-row"><dt>Included items</dt><dd>Camera body and attached lens (sample listing).</dd></div></dl>
+            </div>
+            <div class="col-lg-5 mb-3"><div class="detail-bid-box">
+              <h4 class="block-title">Place a Bid</h4>
+              <div class="form-group">
+                <label for="bid-amount-001">Bid amount (Rp)</label>
+                <input type="number" class="form-control" id="bid-amount-001" min="1675000" step="25000" placeholder="Minimum bid Rp1.675.000">
+                <small class="form-text">Current highest bid: Rp1.650.000. Minimum next bid: Rp1.675.000.</small>
+              </div>
+              <button type="button" class="btn btn-bidly place-bid" data-input="bid-amount-001" data-feedback="bid-feedback-001" data-min-bid="1650000" data-increment="25000">Place Bid</button>
+              <div class="alert bid-feedback" id="bid-feedback-001" role="alert" aria-live="polite" style="display:none;"></div>
+            </div></div>
+          </div>
+        </article>
+            <article class="product-detail" id="detail-auc-002" data-detail-page="2" data-product-title="Sony WH-1000XM4">
+          <div class="row align-items-start">
+            <div class="col-lg-5 mb-4">
+              <div class="detail-photo"><img src="https://www.buyitdirect.ie/Images/WH1000XM4B.CE7_1_12455218_Supersize.jpg?v=15" alt="Black Sony WH-1000XM4 over-ear wireless headphones" loading="lazy"></div>
+            </div>
+            <div class="col-lg-7 mb-4">
+              <p class="auction-id">AUC-002 · Audio</p>
+              
+              <p class="detail-description">The Sony WH-1000XM4 is a wireless over-ear headphone model featuring active noise cancellation, touch controls, Bluetooth connectivity and multipoint connection support. It is designed for focused listening during travel, work or everyday use.</p>
+              <dl class="detail-list">
+                <div class="detail-row"><dt>Starting price</dt><dd class="auction-price">Rp1.500.000</dd></div>
+                <div class="detail-row"><dt>Highest bid</dt><dd class="auction-price price-strong">Rp1.850.000</dd></div>
+                <div class="detail-row"><dt>Status</dt><dd><span class="status-badge status-active">Active</span></dd></div>
+                <div class="detail-row"><dt>Auction closing</dt><dd>12 Dec 2026, 20:00 WIB</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-7 mb-3">
+              <h4 class="block-title">Product Information</h4>
+              <dl class="detail-list"><div class="detail-row"><dt>Type</dt><dd>Wireless over-ear headphones</dd></div><div class="detail-row"><dt>Noise control</dt><dd>Active Noise Cancellation</dd></div><div class="detail-row"><dt>Connectivity</dt><dd>Bluetooth</dd></div><div class="detail-row"><dt>Battery life</dt><dd>Up to 30 hours (manufacturer-rated)</dd></div><div class="detail-row"><dt>Charging</dt><dd>USB-C</dd></div><div class="detail-row"><dt>Condition</dt><dd>Used · Very good (sample listing)</dd></div><div class="detail-row"><dt>Included items</dt><dd>Headphones, carrying case and charging cable (sample listing).</dd></div></dl>
+            </div>
+            <div class="col-lg-5 mb-3"><div class="detail-bid-box">
+              <h4 class="block-title">Place a Bid</h4>
+              <div class="form-group">
+                <label for="bid-amount-002">Bid amount (Rp)</label>
+                <input type="number" class="form-control" id="bid-amount-002" min="1875000" step="25000" placeholder="Minimum bid Rp1.875.000">
+                <small class="form-text">Current highest bid: Rp1.850.000. Minimum next bid: Rp1.875.000.</small>
+              </div>
+              <button type="button" class="btn btn-bidly place-bid" data-input="bid-amount-002" data-feedback="bid-feedback-002" data-min-bid="1850000" data-increment="25000">Place Bid</button>
+              <div class="alert bid-feedback" id="bid-feedback-002" role="alert" aria-live="polite" style="display:none;"></div>
+            </div></div>
+          </div>
+        </article>
+            <article class="product-detail" id="detail-auc-003" data-detail-page="3" data-product-title="Seiko 5 Automatic Watch">
+          <div class="row align-items-start">
+            <div class="col-lg-5 mb-4">
+              <div class="detail-photo"><img src="https://hips.hearstapps.com/hmg-prod/images/b0a2f4ce-467c-44bc-994e-a5b1485da689.jpg?resize=980%3A%2A" alt="Seiko 5 stainless steel automatic wristwatch with dark dial" loading="lazy"></div>
+            </div>
+            <div class="col-lg-7 mb-4">
+              <p class="auction-id">AUC-003 · Watches</p>
+              
+              <p class="detail-description">The Seiko 5 line is known for accessible automatic watches. This sample listing represents a stainless-steel model with a dark dial and day-date display. Buyers should review the listing condition and request movement and timekeeping information before bidding.</p>
+              <dl class="detail-list">
+                <div class="detail-row"><dt>Starting price</dt><dd class="auction-price">Rp900.000</dd></div>
+                <div class="detail-row"><dt>Highest bid</dt><dd class="auction-price price-strong">Rp1.250.000</dd></div>
+                <div class="detail-row"><dt>Status</dt><dd><span class="status-badge status-active">Active</span></dd></div>
+                <div class="detail-row"><dt>Auction closing</dt><dd>14 Dec 2026, 21:00 WIB</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-7 mb-3">
+              <h4 class="block-title">Product Information</h4>
+              <dl class="detail-list"><div class="detail-row"><dt>Movement</dt><dd>Automatic mechanical</dd></div><div class="detail-row"><dt>Display</dt><dd>Analog with day-date</dd></div><div class="detail-row"><dt>Case</dt><dd>Stainless steel (model-dependent)</dd></div><div class="detail-row"><dt>Bracelet</dt><dd>Stainless steel (sample listing)</dd></div><div class="detail-row"><dt>Water resistance</dt><dd>Confirm exact reference before use</dd></div><div class="detail-row"><dt>Condition</dt><dd>Used · Good (sample listing)</dd></div><div class="detail-row"><dt>Included items</dt><dd>Watch and bracelet only (sample listing).</dd></div></dl>
+            </div>
+            <div class="col-lg-5 mb-3"><div class="detail-bid-box">
+              <h4 class="block-title">Place a Bid</h4>
+              <div class="form-group">
+                <label for="bid-amount-003">Bid amount (Rp)</label>
+                <input type="number" class="form-control" id="bid-amount-003" min="1275000" step="25000" placeholder="Minimum bid Rp1.275.000">
+                <small class="form-text">Current highest bid: Rp1.250.000. Minimum next bid: Rp1.275.000.</small>
+              </div>
+              <button type="button" class="btn btn-bidly place-bid" data-input="bid-amount-003" data-feedback="bid-feedback-003" data-min-bid="1250000" data-increment="25000">Place Bid</button>
+              <div class="alert bid-feedback" id="bid-feedback-003" role="alert" aria-live="polite" style="display:none;"></div>
+            </div></div>
+          </div>
+        </article>
+            <article class="product-detail" id="detail-auc-004" data-detail-page="4" data-product-title="Mechanical Keyboard 75%">
+          <div class="row align-items-start">
+            <div class="col-lg-5 mb-4">
+              <div class="detail-photo"><img src="https://aulagear.com/cdn/shop/files/AULA_F75_Wired_Version_Black_01.png?v=1752228175&width=533" alt="AULA F75 black 75 percent mechanical keyboard" loading="lazy"></div>
+            </div>
+            <div class="col-lg-7 mb-4">
+              <p class="auction-id">AUC-004 · Electronics</p>
+              
+              <p class="detail-description">A 75% mechanical keyboard offers a smaller footprint than a full-size board while retaining commonly used navigation and function keys. The exact switch type, keycap material and hot-swap support depend on the specific unit in this sample listing.</p>
+              <dl class="detail-list">
+                <div class="detail-row"><dt>Starting price</dt><dd class="auction-price">Rp500.000</dd></div>
+                <div class="detail-row"><dt>Highest bid</dt><dd class="auction-price price-strong">Rp725.000</dd></div>
+                <div class="detail-row"><dt>Status</dt><dd><span class="status-badge status-active">Active</span></dd></div>
+                <div class="detail-row"><dt>Auction closing</dt><dd>16 Dec 2026, 19:00 WIB</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-7 mb-3">
+              <h4 class="block-title">Product Information</h4>
+              <dl class="detail-list"><div class="detail-row"><dt>Layout</dt><dd>75% compact layout</dd></div><div class="detail-row"><dt>Switch type</dt><dd>Not specified in sample listing</dd></div><div class="detail-row"><dt>Connection</dt><dd>Not specified in sample listing</dd></div><div class="detail-row"><dt>Keycaps</dt><dd>Not specified in sample listing</dd></div><div class="detail-row"><dt>Compatibility</dt><dd>Depends on the unit and connection</dd></div><div class="detail-row"><dt>Condition</dt><dd>Used · Good (sample listing)</dd></div><div class="detail-row"><dt>Included items</dt><dd>Keyboard only; cable and accessories are not confirmed (sample listing).</dd></div></dl>
+            </div>
+            <div class="col-lg-5 mb-3"><div class="detail-bid-box">
+              <h4 class="block-title">Place a Bid</h4>
+              <div class="form-group">
+                <label for="bid-amount-004">Bid amount (Rp)</label>
+                <input type="number" class="form-control" id="bid-amount-004" min="750000" step="25000" placeholder="Minimum bid Rp750.000">
+                <small class="form-text">Current highest bid: Rp725.000. Minimum next bid: Rp750.000.</small>
+              </div>
+              <button type="button" class="btn btn-bidly place-bid" data-input="bid-amount-004" data-feedback="bid-feedback-004" data-min-bid="725000" data-increment="25000">Place Bid</button>
+              <div class="alert bid-feedback" id="bid-feedback-004" role="alert" aria-live="polite" style="display:none;"></div>
+            </div></div>
+          </div>
+        </article>
+            <article class="product-detail" id="detail-auc-005" data-detail-page="5" data-product-title="Vintage Desk Lamp">
+          <div class="row align-items-start">
+            <div class="col-lg-5 mb-4">
+              <div class="detail-photo"><img src="https://cdn20.pamono.com/p/z/1/5/1540746_60bdcbdx0z/antique-brass-goose-neck-desk-lamp-1910s-3.jpg" alt="Antique brass gooseneck desk lamp with adjustable curved neck" loading="lazy"></div>
+            </div>
+            <div class="col-lg-7 mb-4">
+              <p class="auction-id">AUC-005 · Collectibles</p>
+              
+              <p class="detail-description">A vintage desk lamp can serve as both a functional lighting piece and a decorative object. This sample listing features a brass-toned adjustable neck and a compact base. The electrical condition and compatibility should be checked before use.</p>
+              <dl class="detail-list">
+                <div class="detail-row"><dt>Starting price</dt><dd class="auction-price">Rp350.000</dd></div>
+                <div class="detail-row"><dt>Final price</dt><dd class="auction-price price-strong">Rp480.000</dd></div>
+                <div class="detail-row"><dt>Status</dt><dd><span class="status-badge status-ended">Ended</span></dd></div>
+                <div class="detail-row"><dt>Auction closing</dt><dd>Ended 08 Oct 2026</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-7 mb-3">
+              <h4 class="block-title">Product Information</h4>
+              <dl class="detail-list"><div class="detail-row"><dt>Type</dt><dd>Adjustable desk lamp</dd></div><div class="detail-row"><dt>Finish</dt><dd>Brass tone</dd></div><div class="detail-row"><dt>Structure</dt><dd>Flexible gooseneck</dd></div><div class="detail-row"><dt>Power</dt><dd>Electrical; exact rating not specified</dd></div><div class="detail-row"><dt>Era</dt><dd>Vintage style; exact age unverified</dd></div><div class="detail-row"><dt>Condition</dt><dd>Vintage · Good visual condition (sample listing)</dd></div><div class="detail-row"><dt>Included items</dt><dd>Lamp body and attached cable (sample listing).</dd></div></dl>
+            </div>
+            <div class="col-lg-5 mb-3"><p class="ended-note">This auction has ended. Bidding is closed.</p></div>
+          </div>
+        </article>
+            <article class="product-detail" id="detail-auc-006" data-detail-page="6" data-product-title="Fujifilm Instax Mini 90">
+          <div class="row align-items-start">
+            <div class="col-lg-5 mb-4">
+              <div class="detail-photo"><img src="https://images-na.ssl-images-amazon.com/images/I/91X5-twUCEL._SL1500_.jpg" alt="Fujifilm Instax Mini 90 Neo Classic instant camera in black and silver" loading="lazy"></div>
+            </div>
+            <div class="col-lg-7 mb-4">
+              <p class="auction-id">AUC-006 · Cameras</p>
+              
+              <p class="detail-description">The Fujifilm Instax Mini 90 Neo Classic is an instant camera designed for Instax Mini film. It includes shooting modes intended for different situations, such as close-up, landscape and low-light scenes. Film packs are separate unless stated otherwise in a listing.</p>
+              <dl class="detail-list">
+                <div class="detail-row"><dt>Starting price</dt><dd class="auction-price">Rp800.000</dd></div>
+                <div class="detail-row"><dt>Final price</dt><dd class="auction-price price-strong">Rp1.050.000</dd></div>
+                <div class="detail-row"><dt>Status</dt><dd><span class="status-badge status-ended">Ended</span></dd></div>
+                <div class="detail-row"><dt>Auction closing</dt><dd>Ended 12 Oct 2026</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-7 mb-3">
+              <h4 class="block-title">Product Information</h4>
+              <dl class="detail-list"><div class="detail-row"><dt>Film</dt><dd>Fujifilm Instax Mini instant film</dd></div><div class="detail-row"><dt>Lens</dt><dd>60 mm (35 mm equivalent)</dd></div><div class="detail-row"><dt>Focus</dt><dd>Motor-driven 3-range switching</dd></div><div class="detail-row"><dt>Flash</dt><dd>Built-in flash</dd></div><div class="detail-row"><dt>Power</dt><dd>Rechargeable battery</dd></div><div class="detail-row"><dt>Condition</dt><dd>Used · Good (sample listing)</dd></div><div class="detail-row"><dt>Included items</dt><dd>Camera and rechargeable battery (sample listing); film not included.</dd></div></dl>
+            </div>
+            <div class="col-lg-5 mb-3"><p class="ended-note">This auction has ended. Bidding is closed.</p></div>
+          </div>
+        </article>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-bidly" data-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         5. RIWAYAT LELANG USER
+         ============================================================ -->
+    <section id="history" class="page-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">My Auction History</h2>
+          <p class="section-subtitle">A record of the bids placed on this account.</p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table bidly-table">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col" class="text-right">Bid</th>
+                <th scope="col">Date</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Canon AE-1 Film Camera</td>
+                <td class="text-right">Rp1.650.000</td>
+                <td>12 Oct 2026</td>
+                <td><span class="status-badge status-active">Active</span></td>
+              </tr>
+              <tr>
+                <td>Seiko 5 Automatic Watch</td>
+                <td class="text-right">Rp1.150.000</td>
+                <td>10 Oct 2026</td>
+                <td><span class="status-badge status-outbid">Outbid</span></td>
+              </tr>
+              <tr>
+                <td>Vintage Desk Lamp</td>
+                <td class="text-right">Rp480.000</td>
+                <td>05 Oct 2026</td>
+                <td><span class="status-badge status-won">Won</span></td>
+              </tr>
+              <tr>
+                <td>Sony WH-1000XM4</td>
+                <td class="text-right">Rp1.700.000</td>
+                <td>03 Oct 2026</td>
+                <td><span class="status-badge status-outbid">Outbid</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. NOTIFIKASI USER
+         ============================================================ -->
+    <section id="notifications" class="page-section section-white">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Notifications</h2>
+          <p class="section-subtitle">Updates about your bids and auctions.</p>
+        </div>
+
+        <ul class="notification-list list-group">
+          <li class="notification-item list-group-item">
+            <div class="notification-body">
+              <p class="notification-message">Your bid has been submitted for review.</p>
+              <p class="notification-product">Canon AE-1 Film Camera</p>
+            </div>
+            <div class="notification-side">
+              <span class="status-badge status-pending">Bid Review</span>
+              <time class="notification-time">2 hours ago</time>
+            </div>
+          </li>
+          <li class="notification-item list-group-item">
+            <div class="notification-body">
+              <p class="notification-message">You have been outbid on Seiko 5 Automatic Watch.</p>
+              <p class="notification-product">Seiko 5 Automatic Watch</p>
+            </div>
+            <div class="notification-side">
+              <span class="status-badge status-outbid">Outbid</span>
+              <time class="notification-time">1 day ago</time>
+            </div>
+          </li>
+          <li class="notification-item list-group-item">
+            <div class="notification-body">
+              <p class="notification-message">Auction ending soon: Canon AE-1 Film Camera.</p>
+              <p class="notification-product">Canon AE-1 Film Camera</p>
+            </div>
+            <div class="notification-side">
+              <span class="status-badge status-active">Ending Soon</span>
+              <time class="notification-time">3 days ago</time>
+            </div>
+          </li>
+          <li class="notification-item list-group-item">
+            <div class="notification-body">
+              <p class="notification-message">You won the auction for Vintage Desk Lamp. Payment is pending.</p>
+              <p class="notification-product">Vintage Desk Lamp</p>
+            </div>
+            <div class="notification-side">
+              <span class="status-badge status-won">Won</span>
+              <time class="notification-time">9 days ago</time>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. HASIL LELANG
+         ============================================================ -->
+    <section id="results" class="page-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Completed Auctions</h2>
+          <p class="section-subtitle">Auction status and payment status are tracked separately.</p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table bidly-table">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col" class="text-right">Starting Price</th>
+                <th scope="col" class="text-right">Final Price</th>
+                <th scope="col">Sample Winner</th>
+                <th scope="col">Payment Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vintage Desk Lamp</td>
+                <td class="text-right">Rp350.000</td>
+                <td class="text-right">Rp480.000</td>
+                <td>User 024</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+              </tr>
+              <tr>
+                <td>Fujifilm Instax Mini 90</td>
+                <td class="text-right">Rp800.000</td>
+                <td class="text-right">Rp1.050.000</td>
+                <td>User 018</td>
+                <td><span class="status-badge status-paid">Paid</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note-text">A completed auction does not mean the payment is settled.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <p class="brand-logo footer-logo">BIDLY</p>
+          <p class="footer-description">A curated way to explore, follow, and bid on exceptional items.</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <ul class="footer-links">
+            <li><a href="#auctions">Auctions</a></li>
+            <li><a href="#history">Auction History</a></li>
+            <li><a href="#notifications">Notifications</a></li>
+            <li><a href="#home">Back to top</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 Bidly</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 4 JavaScript dependencies for dropdown menus -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

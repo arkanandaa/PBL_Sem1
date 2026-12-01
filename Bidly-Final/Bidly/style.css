@@ -1,0 +1,1110 @@
+/* ==========================================================
+   BIDLY | style.css
+   Seluruh CSS buatan sendiri berada di file ini.
+   Daftar isi:
+   1. Variabel dan reset dasar
+   2. Tipografi
+   3. Header dan navigasi
+   4. Tombol dan form
+   5. Hero
+   6. Section umum
+   7. Visual produk (pengganti foto)
+   8. Katalog (card)
+   9. Detail lelang
+   10. Tabel dan status badge
+   11. Notifikasi
+   12. Area Admin
+   13. Footer
+   14. Responsif
+   ========================================================== */
+
+/* 1. Variabel dan reset dasar */
+:root {
+  --bg-main: #F5F4F0;
+  --white: #FFFFFF;
+  --black: #171717;
+  --text-muted: #77766F;
+  --border: #DAD9D3;
+  --accent: #8A6B4A;
+
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: Arial, Helvetica, sans-serif;
+
+  --radius: 2px;
+  --transition: 0.2s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+section[id] {
+  scroll-margin-top: 70px;
+}
+
+a {
+  color: var(--black);
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:focus,
+.btn:focus,
+.form-control:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* 2. Tipografi */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: normal;
+  color: var(--black);
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.note-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* 3. Header dan navigasi */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-main);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.brand-logo {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  letter-spacing: 0.3em;
+  color: var(--black);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  margin-left: 2rem;
+}
+
+.nav-links a {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  transition: color var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-links .nav-admin {
+  border: 1px solid var(--black);
+  padding: 0.4rem 0.9rem;
+}
+
+.nav-links .nav-admin:hover {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+/* 4. Tombol dan form */
+.btn-bidly {
+  background-color: var(--black);
+  color: var(--white);
+  border: 1px solid var(--black);
+  border-radius: var(--radius);
+  padding: 0.7rem 1.8rem;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.btn-bidly:hover {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.btn-outline-bidly {
+  background-color: transparent;
+  color: var(--black);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.btn-outline-bidly:hover {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.form-control {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.form-text {
+  color: var(--text-muted);
+}
+
+/* 5. Hero */
+.hero-section {
+  padding: 4rem 0 3rem;
+}
+
+.hero-text {
+  padding-bottom: 2rem;
+}
+
+.hero-title {
+  font-size: 3.6rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.hero-description {
+  font-size: 17px;
+  color: var(--text-muted);
+  max-width: 28rem;
+  margin-bottom: 2rem;
+}
+
+.how-it-works {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.step-item {
+  margin-bottom: 1.5rem;
+}
+
+.step-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.step-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.step-item p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* 6. Section umum */
+.page-section {
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-white {
+  background-color: var(--white);
+}
+
+.section-heading {
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.catalog-tools {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  padding: 1.25rem 1.25rem 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+/* 7. Foto produk dan visual katalog */
+.product-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  aspect-ratio: 4 / 3;
+  background-color: #E4E1D9;
+  border: 1px solid var(--border);
+}
+
+.visual-category {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.visual-name {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  line-height: 1.15;
+  color: var(--black);
+}
+
+.visual-camera   { background-color: #E4E1D9; }
+.visual-audio    { background-color: #D9DCDD; }
+.visual-watch    { background-color: #E2DACB; }
+.visual-keyboard { background-color: #DCDCD6; }
+.visual-lamp     { background-color: #E6DFC9; }
+.visual-instant  { background-color: #E3D8D4; }
+
+.hero-visual {
+  aspect-ratio: 5 / 6;
+}
+
+.hero-visual .visual-name {
+  font-size: 2.6rem;
+}
+
+.detail-visual {
+  aspect-ratio: 1 / 1;
+}
+
+.detail-visual .visual-name {
+  font-size: 2.4rem;
+}
+
+/* 8. Katalog (card) */
+.auction-card {
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  transition: border-color var(--transition);
+}
+
+.auction-card:hover {
+  border-color: var(--black);
+}
+
+.card-visual {
+  border: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.auction-card .card-body {
+  padding: 1.25rem;
+}
+
+.auction-id {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.auction-name {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.price-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.3rem;
+}
+
+.price-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.auction-price {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-strong {
+  font-weight: bold;
+  color: var(--black);
+}
+
+.auction-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 1rem 0;
+}
+
+.card-link {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--black);
+  padding-bottom: 2px;
+}
+
+/* 9. Detail lelang */
+.detail-title {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.detail-description {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.detail-list {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-row dt {
+  font-weight: normal;
+  color: var(--text-muted);
+}
+
+.detail-row dd {
+  margin: 0;
+  text-align: right;
+}
+
+.block-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.rules-list {
+  padding-left: 1.2rem;
+  color: var(--text-muted);
+}
+
+.rules-list li {
+  margin-bottom: 0.5rem;
+}
+
+.bid-form {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+}
+
+/* 10. Tabel dan status badge */
+.bidly-table {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.bidly-table thead th {
+  border-bottom: 1px solid var(--black);
+  border-top: none;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.bidly-table td {
+  vertical-align: middle;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.action-cell {
+  white-space: nowrap;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-active   { background-color: var(--black);  color: var(--white); border-color: var(--black); }
+.status-ended    { background-color: #E8E7E2;       color: var(--text-muted); }
+.status-pending  { background-color: #F3ECE2;       color: var(--accent);  border-color: var(--accent); }
+.status-verified { background-color: var(--white);  color: var(--black);   border-color: var(--black); }
+.status-rejected { background-color: var(--white);  color: var(--text-muted); text-decoration: line-through; }
+.status-paid     { background-color: var(--white);  color: var(--black);   border-color: var(--black); }
+.status-won      { background-color: var(--accent); color: var(--white);   border-color: var(--accent); }
+.status-outbid   { background-color: #E8E7E2;       color: var(--black); }
+
+/* 11. Notifikasi */
+.notification-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.notification-message {
+  margin: 0;
+}
+
+.notification-product {
+  margin: 0.2rem 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.notification-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 1rem;
+}
+
+.notification-time {
+  margin-top: 0.4rem;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* 12. Area Admin */
+.admin-area {
+  background-color: var(--white);
+  border-top: 3px solid var(--black);
+  padding: 4rem 0;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-title {
+  font-size: 2.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.admin-subtitle {
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 36rem;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 90px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-main);
+}
+
+.admin-sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-sidebar li + li {
+  border-top: 1px solid var(--border);
+}
+
+.admin-sidebar a {
+  display: block;
+  padding: 0.8rem 1rem;
+  font-size: 13px;
+  transition: background-color var(--transition);
+}
+
+.admin-sidebar a:hover {
+  background-color: var(--white);
+}
+
+.admin-sidebar .sidebar-back {
+  color: var(--text-muted);
+}
+
+.admin-block {
+  margin-bottom: 3.5rem;
+}
+
+.admin-block-title {
+  font-size: 1.7rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-form-title {
+  font-size: 1.2rem;
+  margin: 2rem 0 1rem;
+}
+
+.admin-form {
+  border: 1px solid var(--border);
+  background-color: var(--bg-main);
+  padding: 1.5rem;
+}
+
+.stat-box {
+  border: 1px solid var(--border);
+  background-color: var(--bg-main);
+  padding: 1rem;
+  height: 100%;
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.stat-small {
+  font-size: 1.15rem;
+  padding: 0.55rem 0;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.report-period {
+  max-width: 14rem;
+  margin-bottom: 0.25rem;
+}
+
+/* 13. Footer */
+.site-footer {
+  background-color: var(--black);
+  color: var(--white);
+  padding: 3rem 0 1.5rem;
+}
+
+.site-footer .brand-logo,
+.site-footer a {
+  color: var(--white);
+}
+
+.site-footer a:hover {
+  color: var(--border);
+}
+
+.footer-logo {
+  margin-bottom: 0.5rem;
+}
+
+.footer-description {
+  color: var(--border);
+  max-width: 22rem;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+}
+
+.footer-links li {
+  margin-bottom: 0.4rem;
+}
+
+.footer-links a {
+  font-size: 13px;
+}
+
+.footer-copy {
+  border-top: 1px solid #3A3A3A;
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* 14. Responsif */
+@media (max-width: 991.98px) {
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .hero-visual {
+    aspect-ratio: 4 / 3;
+  }
+
+  .admin-sidebar {
+    position: static;
+  }
+
+  .admin-sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .admin-sidebar li + li {
+    border-top: none;
+  }
+
+  .admin-sidebar li {
+    border-right: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .site-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    margin-top: 0.75rem;
+  }
+
+  .nav-links li {
+    margin: 0 1.25rem 0.5rem 0;
+  }
+
+  .hero-section {
+    padding-top: 2.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.3rem;
+  }
+
+  .page-section {
+    padding: 3rem 0;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+  }
+
+  .notification-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .notification-side {
+    flex-direction: row;
+    align-items: center;
+    margin: 0.6rem 0 0;
+  }
+
+  .notification-time {
+    margin: 0 0 0 0.75rem;
+  }
+
+  .footer-links {
+    text-align: left;
+  }
+}
+
+
+/* ==========================================================
+   15. Bootstrap 02 components adapted to Bidly
+   ========================================================== */
+.hero-section.jumbotron {
+  background-color: var(--bg-main);
+  border-radius: 0;
+  padding: 4rem 0 3rem;
+}
+
+.bidly-alert {
+  border-radius: var(--radius);
+  font-size: 13px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.bidly-alert strong {
+  font-weight: 700;
+}
+
+.dashboard-progress {
+  max-width: 34rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.8rem 0 0.35rem;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.bidly-progress {
+  height: 7px;
+  border-radius: 0;
+  background-color: #E8E7E2;
+}
+
+.bidly-progress .progress-bar {
+  background-color: var(--accent);
+}
+
+.bidly-pagination {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.bidly-pagination .page-link {
+  color: var(--black);
+  background-color: transparent;
+  border-color: var(--border);
+  border-radius: 0 !important;
+  font-size: 13px;
+}
+
+.bidly-pagination .page-item.active .page-link {
+  color: var(--white);
+  background-color: var(--black);
+  border-color: var(--black);
+}
+
+.bidly-pagination .page-item.disabled .page-link {
+  color: #A5A39B;
+  background-color: #EFEEE9;
+}
+
+.bidly-pagination .page-link:focus {
+  box-shadow: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+
+/* 15. Penyesuaian komponen Bootstrap 03 */
+.bidly-nav-dropdown .nav-link {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+  padding: 0;
+}
+
+.bidly-nav-dropdown .dropdown-menu {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem 0;
+}
+
+.bidly-nav-dropdown .dropdown-header {
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bidly-nav-dropdown .dropdown-item {
+  font-size: 13px;
+  padding: 0.55rem 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.bidly-nav-dropdown .dropdown-item:hover {
+  background: var(--bg-main);
+  color: var(--black);
+}
+
+.notification-list.list-group {
+  border: 0;
+  border-radius: 0;
+}
+
+.notification-list .list-group-item {
+  background: transparent;
+  border-left: 0;
+  border-right: 0;
+  border-color: var(--border);
+  padding: 1.1rem 0;
+}
+
+.admin-sidebar .list-group-item {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+}
+
+.admin-sidebar .list-group-item:last-child {
+  border-bottom: 0;
+}
+
+.admin-sidebar .list-group-item a {
+  padding: 0.8rem 1rem;
+}
+
+
+/* Foto produk */
+.card-visual {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #E8E6E0;
+}
+
+.card-visual img,
+.detail-photo img,
+.hero-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #F1F0EC;
+}
+
+.card-visual img {
+  padding: 1rem;
+}
+
+.hero-visual {
+  position: relative;
+  height: 100%;
+  min-height: 360px;
+  max-height: 520px;
+  overflow: hidden;
+  background: #E8E6E0;
+}
+
+.hero-visual img {
+  object-fit: contain;
+  padding: 1rem;
+}
+
+.image-caption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.4rem 0.65rem;
+  background: rgba(245, 244, 240, 0.92);
+  color: var(--black);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.auction-short-description {
+  min-height: 3.2em;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.product-detail {
+  display: none;
+  /* Only the selected auction detail page is visible. */
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.product-detail.active {
+  display: block;
+}
+
+.product-detail:last-of-type {
+  border-bottom: 0;
+}
+
+.detail-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #F1F0EC;
+  border: 1px solid var(--border);
+}
+
+.detail-photo img {
+  padding: 1rem;
+}
+
+.detail-bid-box {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+}
+
+.detail-bid-box .block-title {
+  margin-bottom: 1rem;
+}
+
+.ended-note {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--bg-main);
+}
+
+.detail-row dd {
+  max-width: 62%;
+  text-align: right;
+  margin-bottom: 0;
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .btn,
+  .catalog-tools,
+  .note-text {
+    display: none !important;
+  }
+}
+
+/* Auction Details ditampilkan sebagai modal pop-up Bootstrap. */
+.auction-detail-modal {
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.auction-detail-modal .modal-header {
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.auction-detail-modal .modal-title {
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.auction-detail-modal .modal-body {
+  padding: 1.25rem;
+}
+
+.auction-detail-modal .product-detail {
+  display: none;
+  padding: 0;
+  border: 0;
+}
+
+.auction-detail-modal .product-detail.active {
+  display: block;
+}
+
+.auction-detail-modal .detail-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.auction-detail-modal .detail-photo img {
+  padding: 0.5rem;
+}
+
+.auction-detail-modal .detail-list {
+  margin-bottom: 0;
+}
+
+.auction-detail-modal .detail-bid-box {
+  height: 100%;
+}
+
+.auction-detail-modal .bid-feedback {
+  margin: 1rem 0 0;
+  font-size: 13px;
+}
+
+.auction-detail-modal .modal-footer {
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 575.98px) {
+  .auction-detail-modal .modal-body {
+    padding: 1rem;
+  }
+
+  .auction-detail-modal .detail-photo {
+    aspect-ratio: 4 / 3;
+  }
+}
